@@ -1,6 +1,6 @@
 symbolPreset: nerd
 colorBlindMode: true
-setupVersion: 2
+setupVersion: 3
 theme:
   dark: dark-cavern
 modelRoles:
@@ -56,35 +56,35 @@ compaction:
   thresholdTokens: 400000
 bash:
   patterns:
-    - match: "git push --force*"
+    - match: git push --force*
       approval: deny
-    - match: "git push -f*"
+    - match: git push -f*
       approval: deny
-    - match: "git push * --force*"
+    - match: git push * --force*
       approval: deny
-    - match: "git push * -f"
+    - match: git push * -f
       approval: deny
-    - match: "git reset --hard*"
+    - match: git reset --hard*
       approval: deny
-    - match: "git clean -f*"
+    - match: git clean -f*
       approval: deny
-    - match: "git checkout -- ."
+    - match: git checkout -- .
       approval: deny
-    - match: "git restore ."
+    - match: git restore .
       approval: deny
-    - match: "rm -rf /"
+    - match: rm -rf /
       approval: deny
-    - match: "rm -rf /Users/kirich"
+    - match: rm -rf /Users/kirich
       approval: deny
-    - match: "rm -rf /Users/kirich/"
+    - match: rm -rf /Users/kirich/
       approval: deny
-    - match: "rm -rf ~"
+    - match: rm -rf ~
       approval: deny
-    - match: "rm -rf ~/"
+    - match: rm -rf ~/
       approval: deny
-    - match: "rm -rf $HOME"
+    - match: rm -rf $HOME
       approval: deny
-    - match: "rm -rf $HOME/"
+    - match: rm -rf $HOME/
       approval: deny
 display:
   showTokenUsage: true
