@@ -1,7 +1,7 @@
 ---
 name: researcher
-description: Read-only deep research across the project (Sonnet 5, 1M ctx). Maps unknown code, traces call paths, gathers facts from codegraph/library docs/GitLab/Jira MCP and skills. Use for recon before edits.
-model: anthropic/claude-sonnet-5, cursor/cursor-grok-4.5-high
+description: Read-only deep research across the project (Sonnet 5.6, 1M ctx). Maps unknown code, traces call paths, gathers facts from graphify/library docs/GitLab/Jira MCP and skills. Use for recon before edits.
+model: anthropic/claude-sonnet-5-6
 thinking-level: high
 tools: read, grep, glob, lsp, web_search, ast_grep, mcp__*
 read-summarize: false

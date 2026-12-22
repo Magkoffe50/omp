@@ -1,7 +1,7 @@
 ---
 name: critic
-description: Cross-model code review (Opus reviewing others' work). Read-only plus can run tests to confirm real bugs. Use to review a diff or slice before merge.
-model: anthropic/claude-opus-5-5
+description: Cross-model code review (Fable reviewing others' work). Read-only plus can run tests to confirm real bugs. Use to review a diff or slice before merge.
+model: anthropic/claude-fable-5-2
 thinking-level: high
 tools: read, grep, glob, lsp, bash
 ---

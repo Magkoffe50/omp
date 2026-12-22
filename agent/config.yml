@@ -4,16 +4,16 @@ setupVersion: 2
 theme:
   dark: dark-cavern
 modelRoles:
-  plan: anthropic/claude-fable-5-1:high
-  slow: anthropic/claude-fable-5-1:high
-  smol: anthropic/claude-sonnet-5:low
-  tiny: anthropic/claude-haiku-4-5
-  designer: anthropic/claude-fable-5-1:high
-  commit: anthropic/claude-haiku-4-5-20251001
-  task: anthropic/claude-sonnet-5:high
-  default: anthropic/claude-opus-5-5:high
-  web: anthropic/claude-haiku-4-5
-  vision: anthropic/claude-sonnet-5
+  plan: anthropic/claude-opus-5-6:xhigh
+  slow: anthropic/claude-fable-5-2:high
+  smol: anthropic/claude-sonnet-5-6:low
+  tiny: anthropic/claude-haiku-5-5
+  designer: anthropic/claude-opus-5-6:high
+  commit: anthropic/claude-haiku-5-5
+  task: anthropic/claude-sonnet-5-6:high
+  default: anthropic/claude-opus-5-6:high
+  web: anthropic/claude-haiku-5-5
+  vision: anthropic/claude-sonnet-5-6
 dev:
   autoqaConsent: granted
 statusLine:
@@ -43,9 +43,10 @@ showHardwareCursor: true
 hideThinkingBlock: true
 task:
   agentModelOverrides:
-    architect: anthropic/claude-fable-5-1:high
-    implementer: anthropic/claude-opus-5-5:high
-    grunt: anthropic/claude-haiku-4-5
+    architect: anthropic/claude-opus-5-6:xhigh
+    implementer: anthropic/claude-opus-5-6:high
+    grunt: anthropic/claude-haiku-5-5:medium
+    reviewer: anthropic/claude-opus-5-6:high
     sonic: "@smol"
     task: "@task"
   showResolvedModelBadge: true
@@ -98,21 +99,20 @@ prewalk:
 retry:
   fallbackChains:
     default:
-      - openai-codex/gpt-5.6-sol:high
-      - cursor/cursor-grok-4.5-high
-    smol:
-      - anthropic/claude-sonnet-4-6:low
-      - anthropic/claude-haiku-4-5
-    task:
       - anthropic/claude-opus-5-5:high
-    cursor/*:
-      - openai-codex/gpt-5.6-sol:high
-      - anthropic/claude-sonnet-5
+      - anthropic/claude-sonnet-5-6:high
+    smol:
+      - anthropic/claude-sonnet-5:low
+      - anthropic/claude-haiku-5-5
+    task:
+      - anthropic/claude-opus-5-6:high
+    vision:
+      - anthropic/claude-opus-5-6
+    anthropic/claude-haiku-5-5:
+      - anthropic/claude-haiku-4-5
+      - anthropic/claude-sonnet-5-6:low
     web:
       - web/perplexity
-      - google/gemini-2.5-flash
-      - openai-codex/gpt-5.6-luna
-      - xai/grok-4.5
       - web/zai
       - web/exa
       - web/tinyfish
@@ -131,10 +131,6 @@ retry:
       - web/google
       - web/mojeek
       - web/public
-      - google-antigravity/gemini-2.5-flash
-      - openai-codex/gpt-5.6
-      - openai-codex/gpt-5.5
-      - xai-oauth/grok-4.5
       - web/ollama
 extensions:
   - /Users/kirich/.omp/extensions/no-kill-user-browser.ts
