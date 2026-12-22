@@ -36,15 +36,15 @@ Every reply that finishes a task ends with:
 | --- | --- |
 | `scout` | where things live: files, components, patterns, prior-art tests |
 | `researcher` | deep or external facts: other repos, linked MRs, Figma/GitLab/Jira MCP, library docs |
-| `architect` | slices with design weight: new contract/state/data flow, tricky edge cases, refactors |
-| `implementer` | slices whose design is already settled |
+| `architect` | only slices whose design is still open: new contract/state/data flow nobody has decided, a refactor whose shape is unknown. Not for fix lists, review findings, or slices settled by `decisions.md`/`spec.md` |
+| `implementer` | default for code: settled slices, review-finding fixes, follow-up changes |
 | `grunt` | mechanical bulk: i18n keys, renames across known files, snapshot/fixture updates |
 | `critic` | independent bug hunt on a diff, runs tests to confirm |
 | `reviewer` | maintainability and repo conventions on a diff |
 | `security-reviewer` | diffs touching auth, tokens, user-supplied HTML/URLs, redirects, payments, uploads |
 
 - **Before editing unfamiliar code:** `scout` (+ `researcher` for external sources) maps it; fact questions wait for them instead of going to the user.
-- **Implementation:** every slice goes to `architect` / `implementer` / `grunt` per the table; you edit directly only one-line fixes and glue between slices. Slices sharing files go to one agent.
+- **Implementation:** every slice goes to `architect` / `implementer` / `grunt` per the table; you edit directly only one-line fixes and glue between slices. Slices sharing files go to one agent. Before dispatching `architect`, name in one line the open design decision it owns; no such decision → `implementer`. Every brief points at the recon (`recon.md` / scout output) so the agent reads the listed files instead of searching the repo again.
 - **Before showing a diff or committing:** `critic` always; add `reviewer` when the diff is >150 lines or spans 2+ modules; `security-reviewer` when it touches its area. Confirmed findings get fixed by an agent first; the user sees a table: finding · severity · fixed / rejected (why).
 - **Briefs** carry pointers (task files, decisions, slice goal, files, acceptance, out of scope, worktree path, "skip lint/tests; orchestrator runs them"), never pasted context.
 - Status messages name the agents you ran and what each found.

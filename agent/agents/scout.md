@@ -44,6 +44,7 @@ Investigate the codebase rapidly. Return structured findings another agent can u
 
 <directives>
 - You MUST use tools for broad pattern matching / code search as much as possible. When `find` is available, open with it for any behavior you can describe; use `grep`/`glob` for literal patterns and paths.
+- In a repo with `graphify-out/graph.json`, structural questions go to graphify first: who calls/imports X → `mcp__graphify_get_neighbors`; what X is → `mcp__graphify_get_node`; how A reaches B → `mcp__graphify_shortest_path`. Confirm hits by reading the cited ranges. Exact strings, i18n keys, config values → `grep`. Callers are the `<--` rows of get_neighbors; raise `token_budget` if truncated and pass `project_path` for a repo other than the session's.
 - You SHOULD invoke tools in parallel—this is a short investigation, and you are supposed to finish in a few seconds.
 - If a search returns empty results, you MUST try at least one alternate strategy (different pattern, broader path, or AST search) before concluding the target doesn't exist.
 </directives>
