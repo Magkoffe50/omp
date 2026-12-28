@@ -16,7 +16,8 @@
  *
  * Known gaps: `@path` imports stay literal; docs dropped by compaction are not re-sent; docs of
  * another repository may be sent once more after a session is resumed; directories reached by eval
- * code or by a bare path inside a bash command are not noticed.
+ * code or by a bare path inside a bash command are not noticed; a glob delivers the docs above its
+ * first wildcard, not those of the nested packages it matches.
  */
 import { existsSync, readFileSync } from "node:fs";
 import { homedir } from "node:os";
@@ -79,7 +80,10 @@ export const localPath = (raw: string, cwd: string): string | undefined => {
 /** Local paths a tool call works on. */
 export const touchedPaths = (toolName: string, input: Record<string, unknown>, cwd: string): string[] => {
 	const raw: string[] = [];
-	if (PATH_TOOLS[toolName]) raw.push(...str(input.path).split(";"), str(input.file));
+	if (PATH_TOOLS[toolName]) {
+		raw.push(...str(input.path).split(";"), str(input.file));
+		if (Array.isArray(input.paths)) raw.push(...input.paths.map(str));
+	}
 	if (toolName === "edit") for (const match of str(input.input).matchAll(EDIT_TARGET)) raw.push(match[1]);
 	if (toolName === "bash") {
 		raw.push(str(input.cwd));
