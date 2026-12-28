@@ -50,6 +50,7 @@ task:
     sonic: "@smol"
     task: "@task"
   showResolvedModelBadge: true
+  autoParallel: suggest
   maxRuntimeMs: 1800000
   softRequestBudget: 120
 compaction:
@@ -136,10 +137,11 @@ extensions:
   - /Users/kirich/.omp/extensions/no-kill-user-browser.ts
   - /Users/kirich/.omp/extensions/21st-free-only.ts
   - /Users/kirich/.omp/extensions/agent-gates.ts
+  - /Users/kirich/.omp/extensions/agent-docs.ts
 composer:
   shape: box
 bashInterceptor:
-  enabled: true
+  enabled: false
 skills:
   customDirectories:
     - /Users/kirich/.claude/plugins/marketplaces/mattpocock/skills/productivity
