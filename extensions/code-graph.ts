@@ -27,7 +27,9 @@ const hint = (root: string): string =>
 	'`graphify affected "<symbol>" --depth 2`, for how A reaches B `graphify path "A" "B"`. For direct uses of one ' +
 	"name or exact text, grep is as good. Without bash use the tools `mcp__graphify_get_neighbors` (repeat it on the " +
 	`results for indirect users) and \`mcp__graphify_shortest_path\` with project_path "${root}". ` +
-	"The graph can lag uncommitted edits: check those with grep.";
+	"The graph can lag uncommitted edits: check those with grep. In TypeScript `lsp` gives exact references and renames, " +
+	"but do not confirm a clean file with `lsp diagnostics`: it waits 10 s and answers \"no diagnostics report yet\". " +
+	"Type checks are the repository's own command.";
 
 interface GraphApi {
 	on(event: "session_start", handler: () => Promise<undefined>): void;

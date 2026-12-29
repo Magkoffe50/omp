@@ -56,5 +56,6 @@ Repos with `graphify-out/graph.json` carry a code graph rebuilt on every commit/
 - what X is and what it connects to → `graphify explain "X"`
 - how A reaches B → `graphify path "A" "B"`
 - same via MCP: `mcp__graphify_get_neighbors`, `get_node`, `shortest_path`
+- TypeScript: exact references and renames → `lsp`. Type checks → the repo's own command: on a clean file `lsp diagnostics` waits 10 s and answers "no diagnostics report yet"; do not retry it
 
 grep/rg stays first for exact strings, i18n keys, config values, CSS, `node_modules`, lockfiles, CI configs and logs — the graph holds none of these. `graphify query` is keyword BFS and noisy; use it only to orient in an unknown area. The graph lags uncommitted edits: confirm every hit by reading the file.

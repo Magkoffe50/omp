@@ -42,6 +42,16 @@ tui:
 showHardwareCursor: true
 hideThinkingBlock: true
 task:
+  enableLsp: true
+  agentMcp:
+    scout: [graphify]
+    critic: [graphify]
+    reviewer: [graphify]
+    security-reviewer: [graphify]
+    implementer: [graphify, figma, 21st]
+    architect: [graphify, figma, 21st]
+    grunt: none
+    sonic: none
   agentModelOverrides:
     architect: anthropic/claude-opus-5-6:xhigh
     implementer: anthropic/claude-opus-5-6:high
@@ -50,43 +60,10 @@ task:
     sonic: "@smol"
     task: "@task"
   showResolvedModelBadge: true
-  autoParallel: suggest
   maxRuntimeMs: 1800000
   softRequestBudget: 120
 compaction:
   thresholdTokens: 400000
-bash:
-  patterns:
-    - match: git push --force*
-      approval: deny
-    - match: git push -f*
-      approval: deny
-    - match: git push * --force*
-      approval: deny
-    - match: git push * -f
-      approval: deny
-    - match: git reset --hard*
-      approval: deny
-    - match: git clean -f*
-      approval: deny
-    - match: git checkout -- .
-      approval: deny
-    - match: git restore .
-      approval: deny
-    - match: rm -rf /
-      approval: deny
-    - match: rm -rf /Users/kirich
-      approval: deny
-    - match: rm -rf /Users/kirich/
-      approval: deny
-    - match: rm -rf ~
-      approval: deny
-    - match: rm -rf ~/
-      approval: deny
-    - match: rm -rf $HOME
-      approval: deny
-    - match: rm -rf $HOME/
-      approval: deny
 display:
   showTokenUsage: true
   hideToolActivity: false
@@ -137,7 +114,6 @@ retry:
       - web/public
       - web/ollama
 extensions:
-  - /Users/kirich/.omp/extensions/no-kill-user-browser.ts
   - /Users/kirich/.omp/extensions/21st-free-only.ts
   - /Users/kirich/.omp/extensions/agent-gates.ts
   - /Users/kirich/.omp/extensions/agent-docs.ts
@@ -150,3 +126,43 @@ skills:
   customDirectories:
     - /Users/kirich/.claude/plugins/marketplaces/mattpocock/skills/productivity
     - /Users/kirich/.claude/plugins/marketplaces/mattpocock/skills/engineering
+secrets:
+  enabled: "on"
+tools:
+  restrictedFolders:
+    - ~/.ssh
+    - ~/.mcp.env
+    - ~/.npmrc
+    - ~/.omp/agent/mcp.json
+    - ~/.omp/agent/agent.db
+    - ~/.omp/agent/secrets.yml
+# Hard limits for bash and eval alike. Regexes stop at `;`, `&`, `|` and newlines, so each one looks
+# at a single command, however it is started (`git -C dir`, `sh -c`, an argv array). They stop
+# mistakes, not a determined agent: a script file or a computed string still gets through.
+toolInterceptor:
+  enabled: true
+  rules:
+    - tools: [bash, eval]
+      pattern: |-
+        \bgit\b[^\n;&|]*[\s"',]push\b[^\n;&|]*[\s"',](?:--force|--mirror\b|-[a-zA-Z]*f[a-zA-Z]*\b|\+[\w/])
+      message: "Force push is forbidden by the user. Push a new commit, or ask the user to do it."
+    - tools: [bash, eval]
+      pattern: |-
+        \bgit\b[^\n;&|]*[\s"',](?:reset\b[^\n;&|]*--hard|clean\b[^\n;&|]*[\s"',](?:--force|-[a-zA-Z]*f)|(?:checkout|restore)\b(?!(?![^\n;&|]*(?:--worktree|[\s"',]-W\b))[^\n;&|]*(?:--staged|[\s"',]-S\b))[^\n;&|]*[\s"',]\./?(?=[\s"'\\)\];&|]|$))
+      message: "This discards uncommitted work and is forbidden by the user. Restore named files, or ask the user."
+    - tools: [bash, eval]
+      pattern: |-
+        \brm\b[^\n;&|]*[\s"',]-[a-zA-Z]*[rR][^\n;&|]*[\s"',](?:(?:~|/Users/kirich|\$HOME|\$\{HOME\})["']?(?:/\*?)?|/\*?)["']?(?=[\s\\)\];&|,]|$)
+      message: "Recursive removal of the home or root directory is forbidden."
+    - tools: [bash, eval]
+      pattern: |-
+        \.mcp\.env\b|\.ssh/id_\w+(?!\w*\.pub)|(?:~|HOME\}?["']?|/Users/kirich)/\.npmrc\b|\bagent/(?:mcp\.json|secrets\.yml)\b(?!\.(?!bak))|\bagent\.db\b(?!\.(?!bak))|\bsecurity\s+(?:find|dump)-\S+|\bomp\s+auth\s+(?:key|export)
+      message: "This names a credential store. Do not read it from commands. The read and edit tools ask the user first."
+    - tools: [bash, eval]
+      pattern: |-
+        \bPI_CONFIG_FILES\b|\bomp\b[^\n;&|]*\s--no-extensions\b
+      message: "This would start omp without the user's guards."
+    - tools: [bash, eval]
+      pattern: |-
+        \b(?:pkill|killall)\b[^\n;&|]*\b(?:Chrome|Chromium|Brave|Edge|Arc|Dia|Comet|Vivaldi|Opera|Firefox|Safari)\b|/(?:Google Chrome(?: Beta| Canary| Dev)?|Chromium|Brave Browser|Microsoft Edge|Arc|Dia|Comet|Vivaldi|Opera|Firefox|Safari)\.app/Contents/MacOS
+      message: "Do not start or kill the user's own browser. Use browser.open without `app`, or app \"relay\" when the user asks for their Chrome."
