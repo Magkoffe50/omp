@@ -141,6 +141,7 @@ extensions:
   - /Users/kirich/.omp/extensions/21st-free-only.ts
   - /Users/kirich/.omp/extensions/agent-gates.ts
   - /Users/kirich/.omp/extensions/agent-docs.ts
+  - /Users/kirich/.omp/extensions/code-graph.ts
 composer:
   shape: box
 bashInterceptor:
