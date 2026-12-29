@@ -41,6 +41,12 @@ tui:
   textSizing: true
 showHardwareCursor: true
 hideThinkingBlock: true
+# A repository's own MCP and LSP configs name commands that would run on session start.
+mcp:
+  enableProjectConfig: false
+lsp:
+  projectConfig: false
+  localBinaries: false
 task:
   enableLsp: true
   agentMcp:
