@@ -80,22 +80,34 @@ browser:
   relay: true
 prewalk:
   enabled: false
+ttsr:
+  # It recommends Promise.withResolvers; the frontend repositories compile against es2022 or older.
+  disabledRules: [ts-promise-with-resolvers]
 retry:
+  # All Claude models share one Anthropic quota, so near its end the same model continues through Cursor.
+  usageAwareFallback: true
   fallbackChains:
+    anthropic/*:
+      - cursor/*
+      - anthropic/claude-opus-5-5
+      - anthropic/claude-sonnet-5-6
+    anthropic/claude-sonnet-5-6:
+      - cursor/claude-sonnet-5-6
+      - anthropic/claude-opus-5-6
+    # Fable is unavailable through Cursor.
+    anthropic/claude-fable-5-2:
+      - cursor/claude-opus-5-6:high
+      - anthropic/claude-opus-5-6:high
     default:
       - anthropic/claude-opus-5-5:high
       - anthropic/claude-sonnet-5-6:high
-    smol:
-      - anthropic/claude-sonnet-5:low
-      - anthropic/claude-haiku-5-5
-    task:
-      - anthropic/claude-opus-5-6:high
     vision:
       - anthropic/claude-opus-5-6
     openai-codex/gpt-6.3-astra:
       - cursor/gpt-6.3-astra:high
       - anthropic/claude-fable-5-2:high
     anthropic/claude-haiku-5-5:
+      - cursor/claude-haiku-5-5
       - anthropic/claude-haiku-4-5
       - anthropic/claude-sonnet-5-6:low
     web:
